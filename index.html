@@ -1,539 +1,328 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="theme-color" content="#0d1117"/>
-<meta name="description" content="Jasoos — The ultimate spy party game. Play with friends, no account needed. Works offline."/>
-<meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="Jasoos"/>
-<title>Jasoos · جاسوس — The Spy Party Game</title>
-<link rel="manifest" href="manifest.json"/>
-<link rel="apple-touch-icon" href="icons/icon-192.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
-<style>
-:root{
-  --bg:#0d1117; --bg2:#161b24; --bg3:#1e2530;
-  --gold:#c8a84b; --gold2:#e8c96b; --gold-dim:rgba(200,168,75,0.12);
-  --red:#d94f4f; --green:#4caf7d;
-  --text:#e8e0d0; --text-dim:rgba(232,224,208,0.55);
-  --border:rgba(200,168,75,0.2);
-  --nav-bg:rgba(13,17,23,0.88);
-}
-:root.light{
-  --bg:#f5f0e8; --bg2:#ede8df; --bg3:#e0d9ce;
-  --gold:#a07828; --gold2:#c09838; --gold-dim:rgba(160,120,40,0.12);
-  --text:#1a1410; --text-dim:rgba(26,20,16,0.5);
-  --border:rgba(150,110,30,0.3);
-  --nav-bg:rgba(245,240,232,0.92);
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s;}
-html[dir="rtl"] body{font-family:'Amiri',serif;}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="description" content="Jasoos · جاسوس — Offline Arabic & English spy party game. Pass one phone around the table, drag to peek your role, bluff, and catch the spy. Free Android APK and browser play." />
+  <meta property="og:title" content="Jasoos · جاسوس — The Spy Party Game" />
+  <meta property="og:description" content="Pass one phone around the table. Drag to peek your role, bluff through questions, and vote out the spy. Free Android APK & offline browser play." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kayo-isle69.github.io/Jasoos/" />
+  <meta property="og:image" content="https://kayo-isle69.github.io/Jasoos/icons/icon-512.png" />
+  <title>Jasoos · جاسوس — The Spy Party Game</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #141419;
+      --surface-2: #1c1a24;
+      --gold: #c8a84b;
+      --gold-bright: #e3c468;
+      --gold-soft: rgba(200, 168, 75, 0.14);
+      --purple-glow: rgba(91, 47, 122, 0.32);
+      --text: #f5f1e8;
+      --muted: rgba(245, 241, 232, 0.68);
+      --border: rgba(200, 168, 75, 0.24);
+      --kofi: #ff5e5b;
+      --kofi-hover: #ff4542;
+      --radius: 16px;
+    }
+    :root.light {
+      --bg: #f5f1e8;
+      --surface: #ebe4d6;
+      --surface-2: #e2d8c5;
+      --gold: #8e6b1f;
+      --gold-bright: #a88029;
+      --gold-soft: rgba(142, 107, 31, 0.12);
+      --purple-glow: rgba(91, 47, 122, 0.1);
+      --text: #141218;
+      --muted: rgba(20, 18, 24, 0.68);
+      --border: rgba(142, 107, 31, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse 70% 50% at 50% -10%, var(--purple-glow), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 85% 20%, var(--gold-soft), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body { font-family: 'Amiri', 'DM Sans', serif; }
 
-/* ── LIGHT MODE OVERRIDES ── */
-:root.light body::before{opacity:.15;}
-:root.light #hero{
-  background:radial-gradient(ellipse at 30% 20%,rgba(220,210,190,0.9) 0%,var(--bg) 65%),
-             radial-gradient(ellipse at 80% 80%,rgba(200,190,170,0.5) 0%,transparent 60%);
-}
-:root.light #cta{
-  background:radial-gradient(ellipse at 50% 50%,rgba(220,210,190,0.9) 0%,var(--bg) 70%);
-}
-:root.light .stats-strip{background:var(--bg2);}
-:root.light .feature-card:hover{transform:translateY(-3px);}
-:root.light .step:hover{background:var(--bg3);}
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-/* ── NOISE ── */
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  opacity:.35;}
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 64px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--gold);
+      font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 3px;
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 44px; min-height: 44px; padding: 0 12px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      cursor: pointer; font-weight: 600; font-size: 13px;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+    .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-/* Light mode hero/cta gradient overrides */
-:root.light #hero{background:radial-gradient(ellipse at 30% 20%,rgba(224,216,200,0.9) 0%,var(--bg) 65%),radial-gradient(ellipse at 80% 80%,rgba(220,215,200,0.7) 0%,transparent 60%);}
-:root.light #cta{background:radial-gradient(ellipse at 50% 50%,rgba(224,216,200,0.9) 0%,var(--bg) 70%);}
-.stats-strip,.feature-card,.step,.cat-chip{transition:background .3s,border-color .3s;}
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--gold-soft);
+      color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 15vw, 124px);
+      line-height: 0.94; letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .hero-ar {
+      font-family: 'Amiri', serif;
+      font-size: clamp(32px, 7vw, 52px);
+      color: var(--text); opacity: 0.9; margin-top: 4px;
+    }
+    .hero-lead {
+      max-width: 58ch; color: var(--muted);
+      margin: 18px auto 32px; font-size: 17px;
+    }
 
-/* ── NAV ── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px 24px;
-  background:var(--nav-bg);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-  transition:background .3s;
-}
-.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:4px;color:var(--gold);}
-.nav-links{display:flex;gap:24px;align-items:center;}
-.nav-links a{color:var(--text-dim);text-decoration:none;font-size:13px;letter-spacing:1px;transition:color .2s;}
-.nav-links a:hover{color:var(--gold);}
-.nav-cta{
-  padding:8px 20px;border-radius:8px;
-  background:var(--gold);color:var(--bg);
-  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;
-  text-decoration:none;transition:background .2s;
-}
-.nav-cta:hover{background:var(--gold2);color:var(--bg)!important;}
-/* Nav right controls */
-.nav-controls{display:flex;align-items:center;gap:10px;}
-.nav-toggle-btn{
-  display:flex;align-items:center;gap:6px;
-  padding:6px 12px;border-radius:8px;
-  border:1.5px solid var(--border);background:transparent;
-  color:var(--text-dim);font-size:13px;letter-spacing:1px;
-  cursor:pointer;transition:all .2s;white-space:nowrap;
-  font-family:'DM Sans',sans-serif;
-}
-.nav-toggle-btn:hover{border-color:var(--gold);color:var(--gold);}
-.nav-toggle-btn.active{border-color:var(--gold);background:var(--gold-dim);color:var(--gold);}
-html[dir="rtl"] .nav-toggle-btn{font-family:'Amiri',serif;font-size:15px;}
+    .cta-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      width: 100%; max-width: 640px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 12px 24px; border-radius: 12px;
+      font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--gold); color: #0b0b0d; }
+    .btn-primary:hover { background: var(--gold-bright); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-kofi { background: var(--kofi); color: #ffffff; }
+    .btn-kofi:hover { background: var(--kofi-hover); }
 
-/* ── INSTALL BANNER ── */
-#install-banner{
-  display:none;
-  position:fixed;bottom:0;left:0;right:0;z-index:200;
-  background:var(--bg2);border-top:1px solid var(--border);
-  padding:16px 24px;
-  flex-direction:column;gap:10px;
-  backdrop-filter:blur(8px);
-}
-.install-banner-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-.install-banner-icon{font-size:28px;}
-.install-banner-text{flex:1;}
-.install-banner-text strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--gold);}
-.install-banner-text span{font-size:12px;color:var(--text-dim);}
-.install-btn{padding:10px 20px;border-radius:8px;background:var(--gold);color:var(--bg);font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;border:none;cursor:pointer;}
-.install-dismiss{background:transparent;border:none;color:var(--text-dim);font-size:20px;cursor:pointer;padding:4px;}
+    .facts {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin: 40px 0 48px;
+    }
+    .fact {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 14px; text-align: center;
+    }
+    .fact-val {
+      font-family: 'Bebas Neue', sans-serif; font-size: 38px;
+      color: var(--gold); line-height: 1;
+    }
+    .fact-lbl { font-size: 13px; color: var(--muted); margin-top: 6px; }
 
-/* ── HERO ── */
-#hero{
-  min-height:100vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;
-  padding:120px 24px 80px;
-  background:radial-gradient(ellipse at 30% 20%,rgba(26,34,51,0.9) 0%,var(--bg) 65%),
-             radial-gradient(ellipse at 80% 80%,rgba(30,25,40,0.7) 0%,transparent 60%);
-  position:relative;overflow:hidden;
-}
-.hero-eye{font-size:72px;margin-bottom:20px;animation:blink 4s infinite;}
-@keyframes blink{0%,88%,100%{opacity:1}94%{opacity:0}}
-.hero-en{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,18vw,140px);letter-spacing:10px;color:var(--gold);line-height:1;text-shadow:0 0 80px rgba(200,168,75,0.35);}
-.hero-ar{font-family:'Amiri',serif;font-size:clamp(48px,10vw,80px);color:var(--text);opacity:.75;line-height:1.3;margin-bottom:12px;}
-.hero-sub{font-size:14px;color:var(--text-dim);letter-spacing:4px;text-transform:uppercase;margin-bottom:40px;}
-.hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:48px;}
-.pill{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--gold-dim);color:var(--text-dim);font-size:12px;letter-spacing:1px;}
-.hero-btns{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:340px;}
-.hero-btns-secondary{display:flex;gap:12px;width:100%;}
-.btn-main{
-  width:100%;padding:18px 40px;border-radius:12px;
-  background:var(--gold);color:var(--bg);
-  font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;
-  text-decoration:none;border:none;cursor:pointer;
-  transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:10px;
-}
-.btn-main:hover{background:var(--gold2);transform:translateY(-2px);}
-.btn-ghost{
-  flex:1;padding:14px 20px;border-radius:12px;
-  background:transparent;color:var(--gold);
-  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;
-  text-decoration:none;border:1.5px solid var(--gold);
-  transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  cursor:pointer;
-}
-.btn-ghost:hover{background:var(--gold);color:var(--bg);}
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin-bottom: 52px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .card-kicker {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+    }
+    .card h2 {
+      font-size: 19px; font-weight: 700; margin-bottom: 8px; color: var(--text);
+    }
+    .card p { font-size: 14px; color: var(--muted); }
 
-/* hero bg deco */
-.hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(200,168,75,0.06) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none;}
-.hero-glow2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(100,80,200,0.05) 0%,transparent 70%);bottom:0;left:-100px;pointer-events:none;}
+    .donate-box {
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px 24px;
+      text-align: center; margin-bottom: 56px;
+    }
+    .donate-box h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 6vw, 44px); letter-spacing: 2px;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .donate-box p {
+      max-width: 52ch; margin: 0 auto 22px; color: var(--muted); font-size: 15px;
+    }
 
-/* ── STATS STRIP ── */
-.stats-strip{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:0;
-  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  background:var(--bg2);
-}
-.stat{
-  flex:1;min-width:120px;text-align:center;
-  padding:28px 20px;
-  border-right:1px solid var(--border);
-}
-.stat:last-child{border-right:none;}
-.stat-num{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--gold);line-height:1;}
-.stat-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-top:4px;}
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; color: var(--muted); font-size: 14px;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
 
-/* ── SECTION ── */
-section{padding:80px 24px;max-width:860px;margin:0 auto;}
-section.full-width{max-width:none;padding-left:0;padding-right:0;}
-.section-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
-.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,52px);letter-spacing:3px;color:var(--text);margin-bottom:10px;line-height:1.1;}
-.section-title-ar{font-family:'Amiri',serif;font-size:clamp(22px,4vw,32px);color:var(--text-dim);margin-bottom:36px;}
-
-/* ── HOW IT WORKS ── */
-.steps{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:20px;overflow:hidden;}
-.step{display:flex;align-items:flex-start;gap:20px;padding:24px 28px;border-bottom:1px solid var(--border);background:var(--bg2);transition:background .2s;}
-.step:last-child{border-bottom:none;}
-.step:hover{background:var(--bg3);}
-.step-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);opacity:.5;min-width:42px;line-height:1;}
-.step-body strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--text);margin-bottom:4px;}
-.step-body p{font-size:14px;color:var(--text-dim);}
-.step-body .ar{font-family:'Amiri',serif;font-size:13px;color:var(--text-dim);opacity:.7;margin-top:2px;}
-
-/* ── FEATURES ── */
-.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
-.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;transition:border-color .2s,transform .2s;}
-.feature-card:hover{border-color:var(--gold);transform:translateY(-3px);}
-.feature-icon{font-size:32px;margin-bottom:12px;}
-.feature-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--text);margin-bottom:6px;}
-.feature-desc{font-size:13px;color:var(--text-dim);line-height:1.7;}
-
-/* ── CATEGORIES DEMO ── */
-.cat-scroll{display:flex;gap:12px;padding:0 24px;overflow-x:auto;padding-bottom:8px;}
-.cat-scroll::-webkit-scrollbar{height:4px;}
-.cat-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
-.cat-chip{
-  flex-shrink:0;
-  padding:14px 20px;border-radius:12px;
-  border:1.5px solid var(--border);background:var(--bg2);
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  min-width:90px;
-  transition:border-color .2s,background .2s;
-}
-.cat-chip:hover{border-color:var(--gold);background:var(--gold-dim);}
-.cat-chip span:first-child{font-size:28px;}
-.cat-chip .cat-en{font-size:12px;color:var(--text-dim);letter-spacing:1px;}
-.cat-chip .cat-ar{font-family:'Amiri',serif;font-size:14px;color:var(--text-dim);}
-
-/* ── CTA ── */
-#cta{
-  text-align:center;
-  padding:100px 24px;
-  background:radial-gradient(ellipse at 50% 50%,rgba(26,34,51,0.9) 0%,var(--bg) 70%);
-  border-top:1px solid var(--border);
-}
-#cta .hero-en{font-size:clamp(48px,10vw,90px);}
-#cta p{font-size:16px;color:var(--text-dim);margin:16px 0 40px;max-width:420px;margin-left:auto;margin-right:auto;}
-
-/* ── FOOTER ── */
-footer{
-  border-top:1px solid var(--border);
-  padding:32px 24px;
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  gap:16px;
-  background:var(--bg2);
-}
-.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;color:var(--gold);}
-.footer-links{display:flex;gap:20px;}
-.footer-links a{color:var(--text-dim);text-decoration:none;font-size:13px;transition:color .2s;}
-.footer-links a:hover{color:var(--gold);}
-.footer-copy{font-size:12px;color:var(--text-dim);width:100%;}
-
-/* ── RESPONSIVE ── */
-@media(max-width:600px){
-  .nav-links{display:none;}
-  .stats-strip{flex-wrap:wrap;}
-  .stat{min-width:50%;}
-  .hero-btns-secondary{flex-direction:column;}
-  .btn-ghost{flex:none;width:100%;}
-}
-
-/* ── FADE IN ── */
-.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
-.fade-in.visible{opacity:1;transform:translateY(0);}
-</style>
+    @media (max-width: 680px) {
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .cta-row .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body>
-
-<!-- INSTALL BANNER -->
-<div id="install-banner">
-  <div class="install-banner-row">
-    <div class="install-banner-icon">🕵️</div>
-    <div class="install-banner-text">
-      <strong>INSTALL JASOOS</strong>
-      <span>Add to home screen for offline play</span>
-    </div>
-    <button class="install-btn" id="install-btn">Install</button>
-    <button class="install-dismiss" id="install-dismiss">✕</button>
-  </div>
-</div>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">🕵️ JASOOS</div>
-  <div class="nav-links">
-    <a href="#how" data-en="How to Play" data-ar="كيف تلعب">How to Play</a>
-    <a href="#features" data-en="Features" data-ar="المميزات">Features</a>
-    <a href="#categories" data-en="Categories" data-ar="الفئات">Categories</a>
-    <a class="nav-cta" href="jasoos.html" data-en="Open App →" data-ar="افتح اللعبة →">Open App →</a>
-  </div>
-  <div class="nav-controls">
-    <button class="nav-toggle-btn" id="lang-toggle-btn" onclick="toggleLang()" title="Switch language">
-      <span id="lang-toggle-label">ع</span>
-    </button>
-    <button class="nav-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">
-      <span id="theme-toggle-label">☀️</span>
-    </button>
-    <a class="nav-cta" href="jasoos.html" data-en="Open App →" data-ar="افتح اللعبة →" style="display:none" id="nav-cta-mobile">Open App →</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-  <div class="hero-eye">🕵️</div>
-  <div class="hero-en">JASOOS</div>
-  <div class="hero-ar">جاسوس</div>
-  <div class="hero-sub" data-en="The Spy Party Game" data-ar="لعبة التجسس الجماعية">The Spy Party Game</div>
-  <div class="hero-pills">
-    <span class="pill" data-en="No account" data-ar="بدون حساب">No account</span>
-    <span class="pill" data-en="No ads" data-ar="بدون إعلانات">No ads</span>
-    <span class="pill" data-en="Works offline" data-ar="يعمل بدون إنترنت">Works offline</span>
-    <span class="pill" data-en="Free forever" data-ar="مجاني دائماً">Free forever</span>
-    <span class="pill" data-en="Arabic &amp; English" data-ar="عربي وإنجليزي">Arabic &amp; English</span>
-  </div>
-  <div class="hero-btns">
-    <a class="btn-main" href="jasoos.html" data-en="🎮 Play Game" data-ar="🎮 العب الآن">🎮 Play Game</a>
-    <div class="hero-btns-secondary">
-      <button class="btn-ghost" id="hero-install-btn" onclick="doInstall()" data-en="⬇️ Download App" data-ar="⬇️ تحميل اللعبة">⬇️ Download App</button>
-      <a class="btn-ghost" href="https://github.com/kayo-isle/jasoos" target="_blank" rel="noopener" data-en="⭐ See More" data-ar="⭐ المزيد">⭐ See More</a>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<div class="stats-strip">
-  <div class="stat fade-in"><div class="stat-num">12</div><div class="stat-lbl" data-en="Categories" data-ar="فئة">Categories</div></div>
-  <div class="stat fade-in"><div class="stat-num">150+</div><div class="stat-lbl" data-en="Secret Words" data-ar="كلمة سرية">Secret Words</div></div>
-  <div class="stat fade-in"><div class="stat-num">0</div><div class="stat-lbl" data-en="Ads or Logins" data-ar="إعلانات أو تسجيل">Ads or Logins</div></div>
-  <div class="stat fade-in"><div class="stat-num">∞</div><div class="stat-lbl" data-en="Free, forever" data-ar="مجاني للأبد">Free, forever</div></div>
-</div>
-
-<!-- HOW IT WORKS -->
-<section id="how">
-  <div class="section-label fade-in" data-en="How to Play" data-ar="كيف تلعب">How to Play</div>
-  <div class="section-title fade-in" data-en="Simple by design." data-ar="بسيط من حيث التصميم">Simple by design.</div>
-  <div class="section-title-ar fade-in">بسيط من حيث التصميم</div>
-  <div class="steps fade-in">
-    <div class="step">
-      <div class="step-num">01</div>
-      <div class="step-body">
-        <strong data-en="SETUP THE GAME" data-ar="إعداد اللعبة">SETUP THE GAME</strong>
-        <p data-en="Choose player count, number of spies, question rounds, and a word category." data-ar="اختر عدد اللاعبين والجواسيس وجولات الأسئلة والفئة.">Choose player count, number of spies, question rounds, and a word category.</p>
-        <span class="ar">اختر عدد اللاعبين والجواسيس والفئة</span>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="icons/icon-192.png" alt="Jasoos app icon" width="32" height="32" />
+        <span>JASOOS</span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="lang-btn" type="button" aria-label="Switch language">العربية</button>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme">Light</button>
       </div>
     </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <div class="step-body">
-        <strong data-en="PEEK YOUR ROLE" data-ar="اكشف دورك">PEEK YOUR ROLE</strong>
-        <p data-en="Each player holds &amp; lifts the card to peek their role — spy or player. Release to hide it." data-ar="كل لاعب يرفع البطاقة ليرى دوره — جاسوس أم لاعب. اتركها لإخفائها.">Each player holds &amp; lifts the card to peek their role — spy or player. Release to hide it.</p>
-        <span class="ar">كل لاعب يرفع البطاقة ليرى دوره ثم يتركها</span>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <span class="eyebrow" data-en="Offline Spy Party Game · Arabic & English" data-ar="لعبة تجسس جماعية بدون إنترنت · عربي وإنجليزي">
+        Offline Spy Party Game · Arabic &amp; English
+      </span>
+      <h1 class="hero-title">JASOOS</h1>
+      <div class="hero-ar" id="hero-ar">جاسوس</div>
+      <p class="hero-lead" data-en="Pass one phone around the table. Drag the card up to peek your secret word, question your friends, and vote out the spy before they guess the word." data-ar="مرّر هاتفاً واحداً حول الطاولة. اسحب البطاقة لتكشف الكلمة السرية، اسأل أصدقاءك، وصوّت لكشف الجاسوس قبل أن يخمن الكلمة.">
+        Pass one phone around the table. Drag the card up to peek your secret word, question your friends, and vote out the spy before they guess the word.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/kayo-isle69/Jasoos/releases/download/latest/Jasoos-Android.apk" download>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-en="Download Android APK" data-ar="تحميل تطبيق الأندرويد (APK)">Download Android APK</span>
+        </a>
+        <a class="btn btn-secondary" href="jasoos.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <span data-en="Play in Browser" data-ar="العب في المتصفح">Play in Browser</span>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/kayo-isle69/Jasoos" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span data-en="Source on GitHub" data-ar="الكود على GitHub">Source on GitHub</span>
+        </a>
       </div>
-    </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <div class="step-body">
-        <strong data-en="QUESTION ROUNDS" data-ar="جولة الأسئلة">QUESTION ROUNDS</strong>
-        <p data-en="Players ask each other about the secret word. Spies must bluff without knowing the word." data-ar="يسأل اللاعبون بعضهم عن الكلمة السرية. الجاسوس يتظاهر دون أن يعرفها.">Players ask each other about the secret word. Spies must bluff without knowing the word.</p>
-        <span class="ar">يسأل اللاعبون بعضهم عن الكلمة السرية</span>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">04</div>
-      <div class="step-body">
-        <strong data-en="VOTE &amp; ELIMINATE" data-ar="صوّت واحذف">VOTE &amp; ELIMINATE</strong>
-        <p data-en="Everyone votes on who they think is the spy. Most votes = eliminated." data-ar="يصوّت الجميع على من يظنونه الجاسوس. الأكثر أصواتاً يُحذف.">Everyone votes on who they think is the spy. Most votes = eliminated.</p>
-        <span class="ar">يصوّت الجميع على من يظنونه الجاسوس</span>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">05</div>
-      <div class="step-body">
-        <strong data-en="LAST CHANCE" data-ar="فرصة أخيرة">LAST CHANCE</strong>
-        <p data-en="Caught spies get one final shot: guess the secret word to still win." data-ar="الجاسوس المكشوف يحصل على فرصة أخيرة: خمّن الكلمة السرية للفوز.">Caught spies get one final shot: guess the secret word to still win.</p>
-        <span class="ar">الجاسوس المكشوف يحصل على فرصة أخيرة لتخمين الكلمة</span>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- FEATURES -->
-<section id="features">
-  <div class="section-label fade-in" data-en="Features" data-ar="المميزات">Features</div>
-  <div class="section-title fade-in" data-en="Everything you need." data-ar="كل ما تحتاجه">Everything you need.</div>
-  <div class="section-title-ar fade-in">كل ما تحتاجه</div>
-  <div class="features-grid fade-in">
-    <div class="feature-card">
-      <div class="feature-icon">🎴</div>
-      <div class="feature-title" data-en="DRAG-TO-PEEK" data-ar="اسحب لتكشف">DRAG-TO-PEEK</div>
-      <div class="feature-desc" data-en="A satisfying card mechanic — drag up to reveal your role, release to hide it. No tapping through awkward menus." data-ar="ميكانيكية بطاقة ممتعة — اسحب للأعلى لكشف دورك، اتركها لإخفائه.">A satisfying card mechanic — drag up to reveal your role, release to hide it. No tapping through awkward menus.</div>
+    <section class="facts" aria-label="Game highlights">
+      <div class="fact"><div class="fact-val">12</div><div class="fact-lbl" data-en="Word Categories" data-ar="فئة كلمات">Word Categories</div></div>
+      <div class="fact"><div class="fact-val">150+</div><div class="fact-lbl" data-en="Secret Words" data-ar="كلمة سرية">Secret Words</div></div>
+      <div class="fact"><div class="fact-val">100%</div><div class="fact-lbl" data-en="Offline APK" data-ar="يعمل بلا إنترنت">Offline APK</div></div>
+      <div class="fact"><div class="fact-val">0</div><div class="fact-lbl" data-en="Ads or Accounts" data-ar="إعلانات أو حسابات">Ads or Accounts</div></div>
+    </section>
+
+    <section class="grid" aria-label="How Jasoos plays">
+      <article class="card">
+        <div class="card-kicker" data-en="Step 1 · Drag to Peek" data-ar="الخطوة 1 · اسحب لتكشف">Step 1 · Drag to Peek</div>
+        <h2 data-en="Private card reveal" data-ar="كشف سري وآمن للبطاقة">Private card reveal</h2>
+        <p data-en="Hold and slide the card upward to inspect your role. Let go and it snaps shut before you pass the phone." data-ar="اضغط واسحب البطاقة للأعلى لمعرفة دورك، واتركها لتغلق فوراً قبل تمرير الهاتف.">
+          Hold and slide the card upward to inspect your role. Let go and it snaps shut before you pass the phone.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-kicker" data-en="Step 2 · Question &amp; Bluff" data-ar="الخطوة 2 · الأسئلة والخداع">Step 2 · Question &amp; Bluff</div>
+        <h2 data-en="Rotating interrogation rounds" data-ar="جولات أسئلة متبادلة">Rotating interrogation rounds</h2>
+        <p data-en="Players prove they know the secret word without giving it away, while spies blend in using clues from every answer." data-ar="يثبت اللاعبون معرفتهم بالكلمة دون كشفها، بينما يحاول الجاسوس التخفي واستنتاج الكلمة.">
+          Players prove they know the secret word without giving it away, while spies blend in using clues from every answer.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-kicker" data-en="Step 3 · Vote &amp; Last Shot" data-ar="الخطوة 3 · التصويت والفرصة الأخيرة">Step 3 · Vote &amp; Last Shot</div>
+        <h2 data-en="High-stakes comeback" data-ar="فرصة أخيرة مثيرة">High-stakes comeback</h2>
+        <p data-en="Eliminate the prime suspect together. Caught spies still get one final guess from similar decoys to steal the win." data-ar="صوّتوا لحذف المشتبه به. حتى لو انكشف الجاسوس، يحصل على محاولة أخيرة لتخمين الكلمة والفوز.">
+          Eliminate the prime suspect together. Caught spies still get one final guess from similar decoys to steal the win.
+        </p>
+      </article>
+    </section>
+
+    <section class="donate-box" aria-label="Support development">
+      <h2 data-en="Keep Jasoos Free Forever" data-ar="ساعدنا في إبقاء جاسوس مجانياً للأبد">Keep Jasoos Free Forever</h2>
+      <p data-en="Jasoos has zero ads, zero tracking, and works offline on any Android phone. If it made game night better, fuel the next update on Ko-fi." data-ar="لعبة جاسوس خالية تماماً من الإعلانات والتتبع وتعمل بدون إنترنت. إذا أضافت متعة لسهرتكم، يمكنك دعم التحديث القادم على Ko-fi.">
+        Jasoos has zero ads, zero tracking, and works offline on any Android phone. If it made game night better, fuel the next update on Ko-fi.
+      </p>
+      <a class="btn btn-kofi" href="https://ko-fi.com/kayo" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+        <span data-en="Support Kayo on Ko-fi" data-ar="ادعم كايو على Ko-fi">Support Kayo on Ko-fi</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span data-en="Built by Kayo · Komino Studio" data-ar="تطوير كايو · استوديو كومينو">Built by Kayo · Komino Studio</span>
+    <div class="footer-links">
+      <a href="https://kayo-creation.online" target="_blank" rel="noopener noreferrer" data-en="Portfolio" data-ar="معرض الأعمال">Portfolio</a>
+      <a href="https://github.com/kayo-isle69/Jasoos/releases/latest" target="_blank" rel="noopener noreferrer" data-en="APK Releases" data-ar="إصدارات APK">APK Releases</a>
+      <a href="https://ko-fi.com/kayo" target="_blank" rel="noopener noreferrer">Ko-fi</a>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon">🌍</div>
-      <div class="feature-title" data-en="BILINGUAL" data-ar="ثنائي اللغة">BILINGUAL</div>
-      <div class="feature-desc" data-en="Full Arabic and English support, RTL layout included. Switch languages at any time from the main menu." data-ar="دعم كامل للعربية والإنجليزية مع تخطيط RTL. غيّر اللغة في أي وقت.">Full Arabic and English support, RTL layout included. Switch languages at any time from the main menu.</div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">📱</div>
-      <div class="feature-title" data-en="OFFLINE READY" data-ar="يعمل بلا إنترنت">OFFLINE READY</div>
-      <div class="feature-desc" data-en="Install as a PWA and play anywhere — no internet needed. Everything runs on-device." data-ar="ثبّتها كـ PWA والعب في أي مكان — لا تحتاج إنترنت. كل شيء على الجهاز.">Install as a PWA and play anywhere — no internet needed. Everything runs on-device.</div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🕵️</div>
-      <div class="feature-title" data-en="MULTIPLE SPIES" data-ar="جواسيس متعددون">MULTIPLE SPIES</div>
-      <div class="feature-desc" data-en="Configure 1 or more spies for a harder game. Balance the tension against your group size." data-ar="اختر جاسوساً واحداً أو أكثر لصعوبة أعلى. وازن التوتر حسب المجموعة.">Configure 1 or more spies for a harder game. Balance the tension against your group size.</div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🌙</div>
-      <div class="feature-title" data-en="DARK / LIGHT MODE" data-ar="وضع داكن / فاتح">DARK / LIGHT MODE</div>
-      <div class="feature-desc" data-en="Toggle between a dark spy aesthetic and a bright daytime mode directly from the main menu." data-ar="بدّل بين الوضع الداكن والفاتح من القائمة الرئيسية.">Toggle between a dark spy aesthetic and a bright daytime mode directly from the main menu.</div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🎲</div>
-      <div class="feature-title" data-en="12 CATEGORIES" data-ar="12 فئة">12 CATEGORIES</div>
-      <div class="feature-desc" data-en="From food and animals to movies and video games — pick a category or let it randomize." data-ar="من الطعام والحيوانات إلى الأفلام والألعاب — اختر أو اتركه يختار عشوائياً.">From food and animals to movies and video games — pick a category or let it randomize.</div>
-    </div>
-  </div>
-</section>
+  </footer>
 
-<!-- CATEGORIES -->
-<section id="categories" class="full-width" style="padding-top:0;padding-bottom:80px;">
-  <div style="max-width:860px;margin:0 auto;padding:0 24px;">
-    <div class="section-label fade-in" data-en="Categories" data-ar="الفئات">Categories</div>
-    <div class="section-title fade-in" data-en="150+ secret words." data-ar="+150 كلمة سرية">150+ secret words.</div>
-    <div class="section-title-ar fade-in" style="margin-bottom:24px;">أكثر من 150 كلمة سرية</div>
-  </div>
-  <div class="cat-scroll fade-in">
-    <div class="cat-chip"><span>🎲</span><span class="cat-en">RANDOM</span><span class="cat-ar">عشوائي</span></div>
-    <div class="cat-chip"><span>🌍</span><span class="cat-en">PLACES</span><span class="cat-ar">أماكن</span></div>
-    <div class="cat-chip"><span>📦</span><span class="cat-en">OBJECTS</span><span class="cat-ar">أشياء</span></div>
-    <div class="cat-chip"><span>🐾</span><span class="cat-en">ANIMALS</span><span class="cat-ar">حيوانات</span></div>
-    <div class="cat-chip"><span>👗</span><span class="cat-en">CLOTHES</span><span class="cat-ar">ملابس</span></div>
-    <div class="cat-chip"><span>💼</span><span class="cat-en">JOBS</span><span class="cat-ar">مهن</span></div>
-    <div class="cat-chip"><span>🍕</span><span class="cat-en">FOOD</span><span class="cat-ar">طعام</span></div>
-    <div class="cat-chip"><span>🎮</span><span class="cat-en">GAMES</span><span class="cat-ar">ألعاب</span></div>
-    <div class="cat-chip"><span>🎬</span><span class="cat-en">MOVIES</span><span class="cat-ar">أفلام</span></div>
-    <div class="cat-chip"><span>🏢</span><span class="cat-en">COMPANIES</span><span class="cat-ar">شركات</span></div>
-    <div class="cat-chip"><span>⚽</span><span class="cat-en">SPORTS</span><span class="cat-ar">رياضة</span></div>
-    <div class="cat-chip"><span>🎵</span><span class="cat-en">MUSIC</span><span class="cat-ar">موسيقى</span></div>
-  </div>
-</section>
+  <script>
+    let ar = false;
+    let light = false;
+    const langBtn = document.getElementById('lang-btn');
+    const themeBtn = document.getElementById('theme-btn');
+    const heroAr = document.getElementById('hero-ar');
 
-<!-- CTA -->
-<div id="cta">
-  <div class="hero-eye" style="font-size:56px;margin-bottom:16px;">🕵️</div>
-  <div class="hero-en fade-in" data-en="YOUR MOVE" data-ar="هيا نلعب">YOUR MOVE</div>
-  <div class="hero-ar fade-in" style="font-size:clamp(30px,6vw,50px);">هيا نلعب</div>
-  <p class="fade-in" data-en="Free. No account. Works on any phone. Pass it around the table and play." data-ar="مجاني. بدون حساب. يعمل على أي هاتف. مرّره حول الطاولة والعبوا.">Free. No account. Works on any phone. Pass it around the table and play.</p>
-  <div class="hero-btns fade-in">
-    <a class="btn-main" href="jasoos.html" data-en="🎮 Play Game" data-ar="🎮 العب الآن">🎮 Play Game</a>
-    <div class="hero-btns-secondary">
-      <button class="btn-ghost" onclick="doInstall()" data-en="⬇️ Download App" data-ar="⬇️ تحميل اللعبة">⬇️ Download App</button>
-      <a class="btn-ghost" href="https://github.com/kayo-isle/jasoos" target="_blank" rel="noopener" data-en="⭐ See More" data-ar="⭐ المزيد">⭐ See More</a>
-    </div>
-  </div>
-</div>
+    langBtn.addEventListener('click', () => {
+      ar = !ar;
+      document.documentElement.lang = ar ? 'ar' : 'en';
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      langBtn.textContent = ar ? 'EN' : 'العربية';
+      heroAr.style.display = ar ? 'none' : 'block';
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        el.textContent = ar ? el.dataset.ar : el.dataset.en;
+      });
+    });
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">🕵️ JASOOS · جاسوس</div>
-  <div class="footer-links">
-    <a href="jasoos.html" data-en="Open App" data-ar="افتح اللعبة">Open App</a>
-    <a href="#how" data-en="How to Play" data-ar="كيف تلعب">How to Play</a>
-    <a href="https://github.com/kayo-isle/jasoos" target="_blank" rel="noopener" data-en="GitHub" data-ar="غيتهاب">GitHub</a>
-  </div>
-  <div class="footer-copy" data-en="Built free, for everyone · No account · No ads · Works offline" data-ar="مجاني للجميع · بدون حساب · بدون إعلانات · يعمل بلا إنترنت">Built free, for everyone · No account · No ads · Works offline</div>
-</footer>
+    themeBtn.addEventListener('click', () => {
+      light = !light;
+      document.documentElement.classList.toggle('light', light);
+      themeBtn.textContent = light ? 'Dark' : 'Light';
+      document.querySelector('meta[name="theme-color"]').content = light ? '#f5f1e8' : '#0d1117';
+    });
 
-<script>
-// ── State ──
-let isArabic = false;
-let isLight = false;
-
-// ── Lang Toggle ──
-function toggleLang() {
-  isArabic = !isArabic;
-  const html = document.documentElement;
-  if (isArabic) {
-    html.setAttribute('lang', 'ar');
-    html.setAttribute('dir', 'rtl');
-    document.getElementById('lang-toggle-label').textContent = 'EN';
-    document.getElementById('lang-toggle-btn').classList.add('active');
-  } else {
-    html.setAttribute('lang', 'en');
-    html.setAttribute('dir', 'ltr');
-    document.getElementById('lang-toggle-label').textContent = 'ع';
-    document.getElementById('lang-toggle-btn').classList.remove('active');
-  }
-  // Update all elements with data-en / data-ar
-  document.querySelectorAll('[data-en]').forEach(el => {
-    el.textContent = isArabic ? el.dataset.ar : el.dataset.en;
-  });
-  // Hide redundant static Arabic subtitle/hero text when in Arabic mode
-  document.querySelectorAll('.section-title-ar, .hero-ar').forEach(el => {
-    el.style.display = isArabic ? 'none' : '';
-  });
-  // Hide inline .ar spans inside steps/features (they're already shown via data-ar on parent)
-  document.querySelectorAll('.step-body .ar').forEach(el => {
-    el.style.display = isArabic ? 'none' : '';
-  });
-}
-
-// ── Theme Toggle ──
-function toggleTheme() {
-  isLight = !isLight;
-  document.documentElement.classList.toggle('light', isLight);
-  document.getElementById('theme-toggle-label').textContent = isLight ? '🌙' : '☀️';
-  document.getElementById('theme-toggle-btn').classList.toggle('active', isLight);
-  // Update meta theme-color
-  document.querySelector('meta[name="theme-color"]').content = isLight ? '#f5f0e8' : '#0d1117';
-}
-
-// ── PWA Install ──
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-  document.getElementById('install-banner').style.display = 'flex';
-});
-function doInstall() {
-  if (!deferredPrompt) {
-    alert(isArabic
-      ? 'افتح قائمة المتصفح واختر "إضافة إلى الشاشة الرئيسية" لتثبيت اللعبة.'
-      : 'Open your browser menu and tap "Add to Home Screen" to install the app.');
-    return;
-  }
-  deferredPrompt.prompt();
-  deferredPrompt.userChoice.then(() => { deferredPrompt = null; hideBanner(); });
-}
-function hideBanner() {
-  document.getElementById('install-banner').style.display = 'none';
-}
-document.getElementById('install-btn').addEventListener('click', doInstall);
-document.getElementById('install-dismiss').addEventListener('click', hideBanner);
-window.addEventListener('appinstalled', hideBanner);
-
-// ── Mobile nav CTA ──
-function checkMobileNav() {
-  const el = document.getElementById('nav-cta-mobile');
-  if (el) el.style.display = window.innerWidth <= 600 ? 'inline-flex' : 'none';
-}
-window.addEventListener('resize', checkMobileNav);
-checkMobileNav();
-
-// ── Scroll fade in ──
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12 });
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-// ── SW Registration ──
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
-</script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
 </body>
 </html>
